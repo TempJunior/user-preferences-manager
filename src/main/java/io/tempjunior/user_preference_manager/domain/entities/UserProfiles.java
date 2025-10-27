@@ -16,10 +16,10 @@ public class UserProfiles {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "user_account")
     @OneToOne
     @JoinColumn(name = "user_id", referencedColumnName = "id")
     private UserAccount userAccount;
+
     private String firstName;
     private String lastName;
     private String bio;
