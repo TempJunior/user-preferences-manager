@@ -29,11 +29,18 @@ public class LoginSocialSuccessHandler extends SavedRequestAwareAuthenticationSu
         OAuth2AuthenticationToken authenticationToken = (OAuth2AuthenticationToken) authentication;
         OAuth2User oAuth2User = authenticationToken.getPrincipal();
         String login = oAuth2User.getAttribute("email");
+
+        if(login == null){
+            login = oAuth2User.getAttribute("login");
+        }
+
         UserAccount user = accountService.getByEmail(login);
 
         if (user == null){
             user = registerOnDataBase(login);
         }
+
+
 
         CustomAuthentication customAuthentication = new CustomAuthentication(user);
         SecurityContextHolder.getContext().setAuthentication(customAuthentication);
